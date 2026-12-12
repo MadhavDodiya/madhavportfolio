@@ -67,6 +67,7 @@ function App() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
   const [form, setForm] = useState({ name: '', email: '', type: 'Freelance project', message: '' })
+  const [errorMsg, setErrorMsg] = useState('')
 
   const subject = encodeURIComponent(`Portfolio enquiry — ${form.type}`)
   const body = encodeURIComponent(`Name: ${form.name}\nEmail: ${form.email}\nProject type: ${form.type}\n\n${form.message}`)
@@ -77,6 +78,7 @@ function App() {
     e.preventDefault()
     if (status === 'sending') return
     setStatus('sending')
+    setErrorMsg('')
     try {
       const res = await fetch(`https://formsubmit.co/ajax/${profile.email}`, {
         method: 'POST',
@@ -91,6 +93,8 @@ function App() {
           message: form.message,
           _subject: `Portfolio enquiry — ${form.type}`,
           _replyto: form.email,
+          _template: 'table',
+          _captcha: 'false',
         }),
       })
       const data = await res.json().catch(() => ({}))
@@ -99,7 +103,8 @@ function App() {
       }
       setStatus('sent')
       setForm({ name: '', email: '', type: 'Freelance project', message: '' })
-    } catch {
+    } catch (err) {
+      setErrorMsg(err?.message || 'Could not send automatically right now.')
       setStatus('error')
     }
   }
@@ -200,7 +205,7 @@ function App() {
               {status === 'sent' && <p className="form-note is-success">Thanks! Your enquiry has been sent to {profile.email}.</p>}
               {status === 'error' && (
                 <p className="form-note is-error">
-                  Could not send automatically right now. You can{' '}
+                  {errorMsg || 'Could not send automatically right now.'} You can{' '}
                   <a href={gmailUrl} target="_blank" rel="noreferrer">open in Gmail</a> or{' '}
                   <a href={mailtoUrl}>use your email app</a> instead.
                 </p>
