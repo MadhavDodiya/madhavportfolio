@@ -167,7 +167,7 @@ export const projects = [
       'MongoDB',
       'Mongoose'
     ],
-    github: '',
+    github: 'https://github.com/MadhavDodiya/modern-real-estate.git',
     demo: '',
     note: 'Personal web development project'
   },
@@ -194,7 +194,7 @@ export const projects = [
       'Mongoose',
       'Chart.js'
     ],
-    github: '',
+    github: 'https://github.com/MadhavDodiya/Expense-management-mern.git',
     demo: '',
     note: 'Personal full-stack development project'
   }
@@ -237,7 +237,26 @@ export const services = [
 
 
 
+
 export const experience = [
+  {
+    date: 'Nov 2025 – Nov 2026',
+    title: 'MERN Stack Developer Intern',
+    place: 'Excelsior Technology',
+    type: 'Professional Experience',
+    desc: 'Gained practical experience in MERN stack development, working with React.js, Node.js, Express.js and MongoDB. Developed knowledge of frontend development, backend APIs, database operations and full-stack application workflows.'
+  },
+  {
+    date: '2026 – Present',
+    title: 'Independent Full Stack Developer',
+    place: 'Personal Projects',
+    type: 'Independent Development',
+    desc: 'Designing and developing full-stack web applications and SaaS products. Working on projects including HydroSphere, Event Live and other business-oriented applications using React, Node.js, Express.js, MongoDB and MySQL.'
+  }
+];
+
+
+export const education = [
   {
     date: '2026',
     title: 'Master of Computer Applications (MCA)',
@@ -249,12 +268,6 @@ export const experience = [
     title: 'Bachelor of Computer Applications (BCA)',
     place: 'Silver Oak University (SOU)',
     desc: 'Built a strong foundation in computer science, programming fundamentals, web development and database technologies.'
-  },
-  {
-    date: 'Internship',
-    title: 'MERN Stack Developer Intern',
-    place: 'Excelsior Technology',
-    desc: 'Gained practical exposure to MERN stack development, including React.js, Node.js, Express.js, MongoDB and full-stack application development.'
   }
 ];
 

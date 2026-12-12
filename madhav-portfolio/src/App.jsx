@@ -4,7 +4,7 @@ import {
   ArrowDown, ArrowRight, ArrowUp, ArrowUpRight, Github, Linkedin, Mail, Menu, X,
   Code2, Layers3, Globe2, Sparkles, Download, MapPin, Check, Sun, Moon
 } from 'lucide-react'
-import { profile, skills, projects, services, experience } from './data'
+import { profile, skills, projects, services, education, experience } from './data'
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -167,17 +167,23 @@ function App() {
         <div className="process-layout"><h2>Good work<br />starts with<br /><em>good questions.</em></h2><div className="process-list">{[['01', 'Discover', 'Understand the goal, audience and constraints.'], ['02', 'Plan', 'Agree on scope, priorities and a practical approach.'], ['03', 'Build', 'Develop in clear steps and share progress.'], ['04', 'Refine & deliver', 'Test, polish and prepare the final handover.']].map(([n, t, d]) => <div className="process-item" key={n}><span>{n}</span><div><h3>{t}</h3><p>{d}</p></div><ArrowUpRight size={18} /></div>)}</div></div>
       </section>
 
-      <section className="section experience-section">
+      <section id="experience" className="section experience-section">
         <div className="container">
-          <SectionLabel number="06">BACKGROUND</SectionLabel>
-          <div className="section-heading-row"><h2>Learning by<br /><em>building.</em></h2><p>A snapshot of my education,<br />internship and project journey.</p></div>
+          <SectionLabel number="06">EXPERIENCE</SectionLabel>
+          <div className="section-heading-row"><h2>Hands-on<br /><em>work experience.</em></h2><p>Practical industry exposure<br />building full-stack applications.</p></div>
           <div className="timeline">{experience.map((item, i) => <div className="timeline-item" key={item.title}><span className="timeline-date">{item.date}</span><div><h3>{item.title}</h3><b>{item.place}</b><p>{item.desc}</p></div><span className="timeline-index">0{i + 1}</span></div>)}</div>
         </div>
       </section>
 
+      <section id="education" className="section container education-section">
+        <SectionLabel number="07">EDUCATION</SectionLabel>
+        <div className="section-heading-row"><h2>Academic<br /><em>foundation.</em></h2><p>Degrees and formal training<br />in computer applications.</p></div>
+        <div className="timeline">{education.map((item, i) => <div className="timeline-item" key={item.title}><span className="timeline-date">{item.date}</span><div><h3>{item.title}</h3><b>{item.place}</b><p>{item.desc}</p></div><span className="timeline-index">0{i + 1}</span></div>)}</div>
+      </section>
+
       <section id="contact" className="section contact-section">
         <div className="container">
-          <SectionLabel number="07">YOUR TURN</SectionLabel>
+          <SectionLabel number="08">YOUR TURN</SectionLabel>
           <div className="contact-grid">
             <div className="contact-copy"><p className="eyebrow">HAVE A PROJECT IN MIND?</p><h2>Let's build<br /><em>what's next.</em></h2><p className="contact-intro">Have a role, an idea or a project you'd like to discuss? Send me a note. I'd love to hear what you're working on.</p>
               <a className="email-link" href={`mailto:${profile.email}`}>{profile.email}<ArrowUpRight size={18} /></a>
