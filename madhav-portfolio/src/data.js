@@ -112,7 +112,7 @@ export const projects = [
       'JWT'
     ],
     github: 'https://github.com/MadhavDodiya/Hydrosphere-cursor.git',
-    demo: '',
+    demo: 'https://hydrosphere-cursor-frontend.vercel.app/',
     note: 'Personal SaaS project · MVP development'
   },
   {
@@ -139,7 +139,7 @@ export const projects = [
       'Socket.io',
       'LiveKit'
     ],
-    github: '',
+    github: 'https://github.com/i37excelsior-dot/LiveEvent_Project.git',
     demo: '',
     note: 'Full-stack development project'
   },
