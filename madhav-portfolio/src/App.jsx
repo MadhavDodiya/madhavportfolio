@@ -80,25 +80,27 @@ function App() {
     setStatus('sending')
     setErrorMsg('')
     try {
-      const res = await fetch(`https://formsubmit.co/ajax/${profile.email}`, {
+      const accessKey =
+        import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || 'a9881897-da50-4065-9b21-d1e1db33ec7f'
+      const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
         },
         body: JSON.stringify({
+          access_key: accessKey,
           name: form.name,
           email: form.email,
           type: form.type,
           message: form.message,
-          _subject: `Portfolio enquiry — ${form.type}`,
-          _replyto: form.email,
-          _template: 'table',
-          _captcha: 'false',
+          subject: `Portfolio enquiry — ${form.type}`,
+          from_name: form.name,
+          replyto: form.email,
         }),
       })
       const data = await res.json().catch(() => ({}))
-      if (!res.ok || data.success === 'false' || data.success === false) {
+      if (!res.ok || !data.success) {
         throw new Error(data.message || 'Failed to send')
       }
       setStatus('sent')
