@@ -111,7 +111,7 @@ export const projects = [
       'Mongoose',
       'JWT'
     ],
-    github: 'https://github.com/MadhavDodiya/Hydrosphere-cursor.git',
+    github: '',
     demo: 'https://hydrosphere-cursor-frontend.vercel.app/',
     note: 'Personal SaaS project · MVP development'
   },
